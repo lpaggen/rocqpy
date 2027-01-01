@@ -1,5 +1,3 @@
-open ir;
-
 let rec decompose ty =
   match Types.get_desc ty with
   | Types.Tarrow (_, arg, ret, _) ->
@@ -7,8 +5,9 @@ let rec decompose ty =
       (arg :: args, result)
   | _ -> ([], ty)
 
-let () = 
-    let cmi = Cmi_format.read_cmi "verified.cmi" in
+
+let parse_file (file : string) : Ir.binding =
+    let cmi = Cmi_format.read_cmi file in
         List.iter(
             fun item ->
                 match item with
@@ -19,3 +18,14 @@ let () =
                         desc.val_type 
                 | _ -> ()
         ) cmi.cmi_sign
+
+
+let parse_files (files : string list) : Ir.binding list =
+    List.iter(
+        fun file ->
+            parse_file file
+    ) files
+
+
+let () =
+    parse_files ["verified.cmi"]
