@@ -1,11 +1,13 @@
 type ffi_type =
-	| Bool
-	| Int
-	| String
-	| Unit
-	| Float
-	| List of ffi_type
-	| Tuple of ffi_type list
+    | Bool
+    | Int
+    | Unit
+    | Char
+    | String
+    | Float
+    | List of ffi_type
+    | Option of ffi_type
+    | Tuple of ffi_type list
 
 
 type binding = {

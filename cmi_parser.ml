@@ -8,16 +8,22 @@ let rec decompose (ty : Types.type_expr) : Types.type_expr list * Types.type_exp
 
 let convert_type (ty : Types.type_expr) : Ir.ffi_type =
 	match Types.get_desc ty with
-	| Types.Tconstr (path, _, _) ->
-		match Path.name path with
-		| "bool" -> Ir.Bool
-		| "int" -> Ir.Int
-		| _ -> failwith "Unsupported Type"
+	| Types.Tconstr (path, [], _) ->
+        if Path.same path Predef.path_int then
+            Ir.Int
+        else if Path.same path Predef.path_bool then
+            Ir.Bool
+        else if Path.same path Predef.path_unit then
+            Ir.Unit
+        else if Path.same path Predef.path_char then
+            Ir.Char
+        else if Path.same path Predef.path_string then
+            Ir.String
+        else if Path.same path Predef.path_float then
+            Ir.Float
+        else
+            failwith ("Unsupported type: " ^ Path.name path)
 	| _ -> failwith "Unsupported Type"
-
-
-(* let convert_types (types : Types.type_expr list) : Ir.ffi_type list =
-	List.concat_map convert_type types *)
 
 
 let parse_file (file : string) : Ir.binding list =
